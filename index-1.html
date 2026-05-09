@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crypto Coffee – Cafe & Coworking Phuket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { gold: '#F5C842', orange: '#FF6B2B', cream: '#F5F0E8', dark: '#0A0A0A', card: '#141414', border: '#1F1F1F' },
+          fontFamily: { sans: ['Syne','sans-serif'], mono: ['"Space Mono"','monospace'] },
+          animation: { ticker: 'ticker 25s linear infinite', fadeUp: 'fadeUp 0.8s ease forwards', float: 'float 6s ease-in-out infinite' },
+          keyframes: {
+            ticker: { '0%': {transform:'translateX(0)'}, '100%': {transform:'translateX(-50%)'} },
+            fadeUp: { from:{opacity:0,transform:'translateY(30px)'}, to:{opacity:1,transform:'translateY(0)'} },
+            float: { '0%,100%':{transform:'translateY(0)'}, '50%':{transform:'translateY(-12px)'} }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body{background:#0A0A0A}
+    .hero-glow{background:radial-gradient(ellipse at 65% 50%,rgba(245,200,66,.1) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(255,107,43,.07) 0%,transparent 45%)}
+    .text-gradient{background:linear-gradient(135deg,#F5C842,#FF6B2B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .card-hover{transition:transform .3s ease,border-color .3s ease}
+    .card-hover:hover{transform:translateY(-6px);border-color:#F5C842!important}
+    [data-aos]{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+    [data-aos].aos-animate{opacity:1;transform:translateY(0)}
+    .modal{display:none}
+    .modal.open{display:flex}
+    input,textarea,select{background:#141414!important;border:1px solid #1F1F1F!important;color:#F5F0E8!important;outline:none!important}
+    input:focus,textarea:focus,select:focus{border-color:#F5C842!important}
+    input::placeholder,textarea::placeholder{color:#555!important}
+    ::-webkit-scrollbar{width:4px}
+    ::-webkit-scrollbar-track{background:#0A0A0A}
+    ::-webkit-scrollbar-thumb{background:#F5C842;border-radius:2px}
+    .nav-blur{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  </style>
+</head>
+<body class="text-cream font-sans" style="color:#F5F0E8">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b" style="background:rgba(10,10,10,.85);border-color:#1F1F1F">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="#" class="font-mono text-sm tracking-widest" style="color:#F5C842">₿ CRYPTO COFFEE</a>
+    <ul class="hidden md:flex gap-8 text-xs tracking-widest uppercase list-none">
+      <li><a href="#about" class="transition-colors hover:text-yellow-400" style="color:rgba(245,240,232,.6)">About</a></li>
+      <li><a href="#features" class="transition-colors hover:text-yellow-400" style="color:rgba(245,240,232,.6)">Space</a></li>
+      <li><a href="#menu" class="transition-colors hover:text-yellow-400" style="color:rgba(245,240,232,.6)">Menu</a></li>
+      <li><a href="#gallery" class="transition-colors hover:text-yellow-400" style="color:rgba(245,240,232,.6)">Gallery</a></li>
+      <li><a href="#hours" class="transition-colors hover:text-yellow-400" style="color:rgba(245,240,232,.6)">Hours</a></li>
+      <li><a href="#contact" class="transition-colors hover:text-yellow-400" style="color:rgba(245,240,232,.6)">Contact</a></li>
+    </ul>
+    <button id="reserveBtn" class="hidden md:block font-mono text-xs px-5 py-2.5 tracking-widest uppercase transition-colors" style="background:#F5C842;color:#0A0A0A" onmouseover="this.style.background='#FF6B2B'" onmouseout="this.style.background='#F5C842'">Reserve a Desk</button>
+    <button class="md:hidden" style="color:#F5F0E8" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden px-6 py-4 flex flex-col gap-4 border-t" style="background:#141414;border-color:#1F1F1F">
+    <a href="#about" class="text-sm" style="color:rgba(245,240,232,.7)">About</a>
+    <a href="#features" class="text-sm" style="color:rgba(245,240,232,.7)">Space</a>
+    <a href="#menu" class="text-sm" style="color:rgba(245,240,232,.7)">Menu</a>
+    <a href="#gallery" class="text-sm" style="color:rgba(245,240,232,.7)">Gallery</a>
+    <a href="#hours" class="text-sm" style="color:rgba(245,240,232,.7)">Hours</a>
+    <a href="#contact" class="text-sm" style="color:rgba(245,240,232,.7)">Contact</a>
+    <button id="reserveBtnMobile" class="font-mono text-xs px-5 py-3 tracking-widest uppercase" style="background:#F5C842;color:#0A0A0A">Reserve a Desk</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-glow min-h-screen flex flex-col justify-center px-6 md:px-16 pt-28 pb-16 relative overflow-hidden">
+  <div class="absolute right-8 top-32 md:right-24 md:top-40 text-8xl md:text-[12rem] font-mono select-none animate-float" style="color:rgba(245,200,66,.05)">₿</div>
+  <p class="font-mono text-xs tracking-[.3em] uppercase mb-6 opacity-0 animate-fadeUp" style="color:#FF6B2B;animation-delay:.2s">Phuket's Crypto Hub · Cafe & Coworking</p>
+  <h1 class="font-extrabold leading-none tracking-tight opacity-0 animate-fadeUp" style="font-size:clamp(3rem,9vw,7.5rem);animation-delay:.4s">
+    Sip.<br><span class="text-gradient">Build.</span><br>Connect.
+  </h1>
+  <p class="mt-6 text-lg max-w-lg leading-relaxed opacity-0 animate-fadeUp" style="color:rgba(245,240,232,.5);animation-delay:.6s">
+    Where digital nomads, crypto builders &amp; remote workers find their flow — in the heart of Chalong, Phuket.
+  </p>
+  <div class="mt-8 flex flex-wrap gap-4 opacity-0 animate-fadeUp" style="animation-delay:.8s">
+    <button id="reserveBtn2" class="font-mono text-xs px-7 py-3.5 tracking-widest uppercase transition-colors" style="background:#F5C842;color:#0A0A0A" onmouseover="this.style.background='#FF6B2B'" onmouseout="this.style.background='#F5C842'">Reserve a Desk</button>
+    <a href="tel:+6676682246" class="border font-mono text-xs px-7 py-3.5 tracking-widest uppercase transition-colors" style="border-color:rgba(245,240,232,.2);color:#F5F0E8" onmouseover="this.style.borderColor='#F5C842';this.style.color='#F5C842'" onmouseout="this.style.borderColor='rgba(245,240,232,.2)';this.style.color='#F5F0E8'">+66 76 682 246</a>
+  </div>
+  <div class="mt-12 md:absolute md:right-16 md:bottom-16 opacity-0 animate-fadeUp" style="animation-delay:1s">
+    <div class="border p-5 inline-block" style="background:#141414;border-color:#1F1F1F">
+      <div class="text-2xl mb-1" style="color:#F5C842">★★★★★</div>
+      <div class="font-mono font-bold leading-none text-4xl" style="color:#F5C842">4.7</div>
+      <div class="text-xs mt-1 font-mono" style="color:rgba(245,240,232,.4)">218 Google Reviews</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="py-3 overflow-hidden" style="background:#F5C842">
+  <div class="flex whitespace-nowrap animate-ticker">
+    <div class="flex gap-12 shrink-0 pr-12 font-mono text-xs tracking-widest uppercase" style="color:#0A0A0A">
+      <span>₿ Crypto Coffee Phuket</span><span>✦ Coworking Space</span><span>✦ Digital Nomad Hub</span><span>✦ Meeting Rooms</span><span>✦ Natural Light</span><span>✦ LGBT+ Friendly</span><span>✦ BTC Space Events</span><span>✦ Open 7 Days</span>
+    </div>
+    <div class="flex gap-12 shrink-0 pr-12 font-mono text-xs tracking-widest uppercase" style="color:#0A0A0A" aria-hidden>
+      <span>₿ Crypto Coffee Phuket</span><span>✦ Coworking Space</span><span>✦ Digital Nomad Hub</span><span>✦ Meeting Rooms</span><span>✦ Natural Light</span><span>✦ LGBT+ Friendly</span><span>✦ BTC Space Events</span><span>✦ Open 7 Days</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 px-6 md:px-16 max-w-7xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <div data-aos>
+      <p class="font-mono text-xs tracking-[.3em] uppercase mb-4" style="color:#FF6B2B">Who We Are</p>
+      <h2 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">More than a cafe.<br><span style="color:#F5C842">It's a community.</span></h2>
+      <p class="leading-relaxed mb-4" style="color:rgba(245,240,232,.5)">Crypto Coffee is Phuket's go-to destination for crypto enthusiasts and remote workers. We blend specialty coffee with a world-class coworking environment inside the BTC Space venue in Chalong.</p>
+      <p class="leading-relaxed mb-8" style="color:rgba(245,240,232,.5)">Whether you're trading, building, or just need a great espresso — this is your base.</p>
+      <a href="#features" class="font-mono text-xs px-7 py-3.5 tracking-widest uppercase transition-colors inline-block" style="background:#F5C842;color:#0A0A0A" onmouseover="this.style.background='#FF6B2B'" onmouseout="this.style.background='#F5C842'">Explore the Space</a>
+    </div>
+    <div class="grid grid-cols-2 gap-4" data-aos style="transition-delay:.2s">
+      <div class="p-6 border" style="background:#141414;border-color:#1F1F1F;border-left:4px solid #F5C842">
+        <div class="font-mono font-bold text-3xl" style="color:#F5C842">4.7★</div>
+        <div class="text-sm mt-1" style="color:rgba(245,240,232,.4)">Google Rating</div>
+      </div>
+      <div class="p-6 border" style="background:#141414;border-color:#1F1F1F;border-left:4px solid #FF6B2B">
+        <div class="font-mono font-bold text-3xl" style="color:#F5C842">218</div>
+        <div class="text-sm mt-1" style="color:rgba(245,240,232,.4)">Happy Reviews</div>
+      </div>
+      <div class="p-6 border" style="background:#141414;border-color:#1F1F1F;border-left:4px solid #F5C842">
+        <div class="font-mono font-bold text-3xl" style="color:#F5C842">438</div>
+        <div class="text-sm mt-1" style="color:rgba(245,240,232,.4)">Photos Shared</div>
+      </div>
+      <div class="p-6 border" style="background:#141414;border-color:#1F1F1F;border-left:4px solid #FF6B2B">
+        <div class="font-mono font-bold text-3xl" style="color:#F5C842">7/7</div>
+        <div class="text-sm mt-1" style="color:rgba(245,240,232,.4)">Open Every Day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-24 px-6 md:px-16" style="background:#141414">
+  <div class="max-w-7xl mx-auto">
+    <p class="font-mono text-xs tracking-[.3em] uppercase mb-4" style="color:#FF6B2B" data-aos>What We Offer</p>
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-12" data-aos>Your perfect work<br>&amp; chill space</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos>
+        <div class="text-3xl mb-4">☕</div><h3 class="text-lg font-bold mb-2">Specialty Coffee</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,.4)">Premium brews crafted for focus. Dine in, takeout, or on-site delivery.</p>
+      </div>
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos style="transition-delay:.1s">
+        <div class="text-3xl mb-4">💻</div><h3 class="text-lg font-bold mb-2">Coworking Space</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,.4)">High-speed WiFi, comfortable seating, and plenty of natural light all day.</p>
+      </div>
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos style="transition-delay:.2s">
+        <div class="text-3xl mb-4">🏢</div><h3 class="text-lg font-bold mb-2">Meeting Rooms</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,.4)">Dedicated rooms on the 2nd floor — perfect for calls, pitches, and standups.</p>
+      </div>
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos style="transition-delay:.3s">
+        <div class="text-3xl mb-4">₿</div><h3 class="text-lg font-bold mb-2">Crypto Culture</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,.4)">A hub for the crypto community in Phuket. BTC Space event venue on-site.</p>
+      </div>
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos style="transition-delay:.4s">
+        <div class="text-3xl mb-4">🌿</div><h3 class="text-lg font-bold mb-2">Natural Atmosphere</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,.4)">Open, airy, and cozy — designed to inspire creativity and calm focus.</p>
+      </div>
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos style="transition-delay:.5s">
+        <div class="text-3xl mb-4">🤝</div><h3 class="text-lg font-bold mb-2">Community First</h3>
+        <p class="text-sm leading-relaxed" style="color:rgba(245,240,232,.4)">Friendly staff, welcoming people. Easy to make connections and friends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-24 px-6 md:px-16 max-w-7xl mx-auto">
+  <p class="font-mono text-xs tracking-[.3em] uppercase mb-4" style="color:#FF6B2B" data-aos>What's Brewing</p>
+  <h2 class="text-4xl md:text-5xl font-extrabold mb-3" data-aos>Our Menu</h2>
+  <p class="text-sm mb-10" style="color:rgba(245,240,232,.4)" data-aos>฿200–400 per person · Full menu on <a href="#" style="color:#F5C842">Google Drive</a></p>
+  <div class="flex gap-3 mb-10 flex-wrap" data-aos>
+    <button onclick="filterMenu('all',this)" class="menu-tab font-mono text-xs px-5 py-2 tracking-widest uppercase" style="background:#F5C842;color:#0A0A0A">All</button>
+    <button onclick="filterMenu('coffee',this)" class="menu-tab font-mono text-xs px-5 py-2 tracking-widest uppercase border transition-colors" style="background:#141414;border-color:#1F1F1F;color:rgba(245,240,232,.6)">Coffee</button>
+    <button onclick="filterMenu('drinks',this)" class="menu-tab font-mono text-xs px-5 py-2 tracking-widest uppercase border transition-colors" style="background:#141414;border-color:#1F1F1F;color:rgba(245,240,232,.6)">Drinks</button>
+    <button onclick="filterMenu('food',this)" class="menu-tab font-mono text-xs px-5 py-2 tracking-widest uppercase border transition-colors" style="background:#141414;border-color:#1F1F1F;color:rgba(245,240,232,.6)">Food</button>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" id="menuGrid">
+    <div class="menu-card coffee p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Espresso</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Classic single origin shot</p><div class="font-mono text-sm" style="color:#F5C842">฿80</div></div>
+    <div class="menu-card coffee p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Americano</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Bold, smooth, and rich</p><div class="font-mono text-sm" style="color:#F5C842">฿100</div></div>
+    <div class="menu-card coffee p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Latte</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Creamy &amp; perfectly balanced</p><div class="font-mono text-sm" style="color:#F5C842">฿130</div></div>
+    <div class="menu-card coffee p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Cold Brew</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Slow-steeped, served chilled</p><div class="font-mono text-sm" style="color:#F5C842">฿150</div></div>
+    <div class="menu-card drinks p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Matcha Latte</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Japanese ceremonial grade</p><div class="font-mono text-sm" style="color:#F5C842">฿140</div></div>
+    <div class="menu-card drinks p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Tropical Smoothie</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Fresh Phuket tropical blends</p><div class="font-mono text-sm" style="color:#F5C842">฿160</div></div>
+    <div class="menu-card drinks p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Fresh Juice</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Seasonal fruits daily</p><div class="font-mono text-sm" style="color:#F5C842">฿120</div></div>
+    <div class="menu-card food p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Avocado Toast</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Sourdough, fresh avocado</p><div class="font-mono text-sm" style="color:#F5C842">฿220</div></div>
+    <div class="menu-card food p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Acai Bowl</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Granola, banana, honey</p><div class="font-mono text-sm" style="color:#F5C842">฿260</div></div>
+    <div class="menu-card food p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Club Sandwich</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Chicken, bacon, lettuce</p><div class="font-mono text-sm" style="color:#F5C842">฿280</div></div>
+    <div class="menu-card food p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Pad Thai</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Classic Thai noodles</p><div class="font-mono text-sm" style="color:#F5C842">฿180</div></div>
+    <div class="menu-card food p-5 border card-hover" style="background:#141414;border-color:#1F1F1F" data-aos><h4 class="font-bold mb-1">Chocolate Cake</h4><p class="text-xs mb-3" style="color:rgba(245,240,232,.4)">Rich dark chocolate slice</p><div class="font-mono text-sm" style="color:#F5C842">฿120</div></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-24 px-6 md:px-16" style="background:#141414">
+  <div class="max-w-7xl mx-auto">
+    <p class="font-mono text-xs tracking-[.3em] uppercase mb-4" style="color:#FF6B2B" data-aos>The Vibe</p>
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-12" data-aos>438 Moments<br><span style="color:#F5C842">&amp; Counting</span></h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="col-span-2 row-span-2 border flex items-center justify-center cursor-pointer transition-all hover:border-yellow-400" style="background:#0A0A0A;border-color:#1F1F1F;height:320px" onclick="openGallery(0)" data-aos>
+        <div class="text-center"><div class="text-5xl mb-3">☕</div><div class="text-xs font-mono" style="color:rgba(245,240,232,.3)">Interior Space</div></div>
+      </div>
+      <div class="border flex items-center justify-center cursor-pointer transition-all hover:border-yellow-400" style="background:#0A0A0A;border-color:#1F1F1F;height:155px" onclick="openGallery(1)" data-aos>
+        <div class="text-center"><div class="text-3xl mb-1">💻</div><div class="text-xs font-mono" style="color:rgba(245,240,232,.3)">Coworking</div></div>
+      </div>
+      <div class="border flex items-center justify-center cursor-pointer transition-all hover:border-yellow-400" style="background:#0A0A0A;border-color:#1F1F1F;height:155px" onclick="openGallery(2)" data-aos>
+        <div class="text-center"><div class="text-3xl mb-1">🏢</div><div class="text-xs font-mono" style="color:rgba(245,240,232,.3)">Meeting Room</div></div>
+      </div>
+      <div class="border flex items-center justify-center cursor-pointer transition-all hover:border-yellow-400" style="background:#0A0A0A;border-color:#1F1F1F;height:155px" onclick="openGallery(3)" data-aos>
+        <div class="text-center"><div class="text-3xl mb-1">₿</div><div class="text-xs font-mono" style="color:rgba(245,240,232,.3)">BTC Space</div></div>
+      </div>
+      <div class="border flex items-center justify-center cursor-pointer transition-all hover:border-yellow-400" style="background:#0A0A0A;border-color:#1F1F1F;height:155px" onclick="openGallery(4)" data-aos>
+        <div class="text-center"><div class="text-3xl mb-1">🌿</div><div class="text-xs font-mono" style="color:rgba(245,240,232,.3)">Garden Area</div></div>
+      </div>
+    </div>
+    <p class="text-xs font-mono mt-4 text-center" style="color:rgba(245,240,232,.2)">Replace placeholders with real photos from Google Maps</p>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours" class="py-24 px-6 md:px-16">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    <div data-aos>
+      <p class="font-mono text-xs tracking-[.3em] uppercase mb-4" style="color:#FF6B2B">When We're Open</p>
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-8">Hours</h2>
+      <ul class="space-y-0 list-none">
+        <li class="flex justify-between py-3 border-b text-sm" style="border-color:#1F1F1F"><span style="color:rgba(245,240,232,.6)">Monday</span><span class="font-mono" style="color:#F5C842">08:00 – 19:00</span></li>
+        <li class="flex justify-between py-3 border-b text-sm" style="border-color:#1F1F1F"><span style="color:rgba(245,240,232,.6)">Tuesday</span><span class="font-mono" style="color:#F5C842">08:00 – 19:00</span></li>
+        <li class="flex justify-between py-3 border-b text-sm" style="border-color:#1F1F1F"><span style="color:rgba(245,240,232,.6)">Wednesday</span><span class="font-mono" style="color:#F5C842">08:00 – 19:00</span></li>
+        <li class="flex justify-between py-3 border-b text-sm" style="border-color:#1F1F1F"><span style="color:rgba(245,240,232,.6)">Thursday</span><span class="font-mono" style="color:#F5C842">08:00 – 19:00</span></li>
+        <li class="flex justify-between py-3 border-b text-sm" style="border-color:#1F1F1F"><span style="color:rgba(245,240,232,.6)">Friday</span><span class="font-mono" style="color:#F5C842">08:00 – 19:00</span></li>
+        <li class="flex justify-between py-3 border-b text-sm" style="border-color:#1F1F1F"><span style="color:rgba(245,240,232,.6)">Saturday</span><span class="font-mono" style="color:#F5C842">08:00 – 19:00</span></li>
+        <li class="flex justify-between py-3 text-sm"><span style="color:rgba(245,240,232,.6)">Sunday</span><span class="font-mono" style="color:#F5C842">08:00 – 19:00</span></li>
+      </ul>
+    </div>
+    <div data-aos style="transition-delay:.2s">
+      <div class="border p-8 mb-5" style="background:#141414;border-color:#1F1F1F">
+        <p class="text-sm mb-2" style="color:rgba(245,240,232,.4)">Average spend per person</p>
+        <div class="font-mono font-bold text-5xl" style="color:#F5C842">฿200–400</div>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs font-mono">
+          <span class="border px-3 py-1" style="background:#0A0A0A;border-color:#1F1F1F;color:rgba(245,240,232,.5)">Dine In</span>
+          <span class="border px-3 py-1" style="background:#0A0A0A;border-color:#1F1F1F;color:rgba(245,240,232,.5)">Takeout</span>
+          <span class="border px-3 py-1" style="background:#0A0A0A;border-color:#1F1F1F;color:rgba(245,240,232,.5)">On-site Delivery</span>
+        </div>
+      </div>
+      <div class="border p-6" style="background:#141414;border-color:#1F1F1F">
+        <p class="text-sm mb-1" style="color:rgba(245,240,232,.5)">Located at</p>
+        <p class="font-bold text-lg">BTC Space</p>
+        <p class="text-sm" style="color:rgba(245,240,232,.4)">Event Venue & Meeting Room</p>
+        <div class="mt-4 inline-block text-xs font-mono font-bold px-4 py-2" style="background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffd43b,#69db7c,#74c0fc,#cc5de8);color:#fff">🏳️‍🌈 LGBT+ Friendly Space</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="py-24 px-6 md:px-16" style="background:#141414">
+  <div class="max-w-7xl mx-auto">
+    <p class="font-mono text-xs tracking-[.3em] uppercase mb-4" style="color:#FF6B2B" data-aos>What People Say</p>
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-12" data-aos>Guest Reviews</h2>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos>
+        <div class="text-sm mb-4" style="color:#F5C842">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-5" style="color:rgba(245,240,232,.7)">"Perfect for remote workers. Plenty of natural light and comfortable seating. The second floor has dedicated meeting rooms. Perfect for digital nomads and professionals."</p>
+        <div class="text-xs font-mono" style="color:rgba(245,240,232,.3)">— Ake Poonyawee · Local Guide</div>
+      </div>
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos style="transition-delay:.1s">
+        <div class="text-sm mb-4" style="color:#F5C842">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-5" style="color:rgba(245,240,232,.7)">"Cozy atmosphere, open space, and a meeting room perfect for work or social gatherings. Friendly staff and people here make it easy to make new friends."</p>
+        <div class="text-xs font-mono" style="color:rgba(245,240,232,.3)">— Sawitta Char. · Local Guide</div>
+      </div>
+      <div class="p-7 border card-hover" style="background:#0A0A0A;border-color:#1F1F1F" data-aos style="transition-delay:.2s">
+        <div class="text-sm mb-4" style="color:#F5C842">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-5" style="color:rgba(245,240,232,.7)">"The go-to spot for digital nomads in Phuket. Great coffee, great vibe, great community. Always come back whenever I'm in Chalong."</p>
+        <div class="text-xs font-mono" style="color:rgba(245,240,232,.3)">— Google Review · Verified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="py-24 px-6 md:px-16">
+  <div class="max-w-7xl mx-auto">
+    <p class="font-mono text-xs tracking-[.3em] uppercase mb-4" style="color:#FF6B2B" data-aos>Find Us</p>
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-12" data-aos>Location</h2>
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div data-aos>
+        <p class="leading-relaxed mb-3" style="color:rgba(245,240,232,.5)">📍 5/15 Chao Fah Tawan Tok Rd, Chalong,<br>Mueang Phuket District, Phuket 83000, Thailand</p>
+        <p class="mb-3" style="color:rgba(245,240,232,.5)">📞 <a href="tel:+6676682246" class="font-mono transition-colors" style="color:#F5C842">+66 76 682 246</a></p>
+        <p class="mb-6" style="color:rgba(245,240,232,.5)">🌐 <a href="https://www.facebook.com" target="_blank" class="font-mono transition-colors" style="color:#F5C842">Facebook Page</a></p>
+        <p class="text-sm mb-8" style="color:rgba(245,240,232,.4)">Located inside <strong style="color:#F5F0E8">BTC Space</strong> – Phuket's premier crypto event venue &amp; meeting hub.</p>
+        <a href="https://maps.app.goo.gl/rM7pfdzWi4yEHLz99" target="_blank" class="font-mono text-xs px-7 py-3.5 tracking-widest uppercase transition-colors inline-block" style="background:#F5C842;color:#0A0A0A" onmouseover="this.style.background='#FF6B2B'" onmouseout="this.style.background='#F5C842'">Open in Google Maps</a>
+      </div>
+      <div class="border overflow-hidden" style="border-color:#1F1F1F" data-aos style="transition-delay:.2s">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.5!2d98.336!3d7.845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd917264d037%3A0xfcee11edc25996fa!2sCrypto%20Coffee%20-%20Cafe%20Phuket%20%26%20Coworking%20Space!5e0!3m2!1sen!2sth!4v1"
+          class="w-full" style="height:320px;filter:grayscale(.3) contrast(1.1)" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 px-6 md:px-16 text-center" style="background:#141414">
+  <div class="max-w-2xl mx-auto" data-aos>
+    <p class="font-mono text-xs tracking-[.3em] uppercase mb-4" style="color:#FF6B2B">Get In Touch</p>
+    <h2 class="text-4xl md:text-6xl font-extrabold mb-4">Come say <span style="color:#F5C842">hello ☕</span></h2>
+    <p class="mb-10" style="color:rgba(245,240,232,.4)">Open every day 8AM–7PM · Chalong, Phuket, Thailand</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="tel:+6676682246" class="font-mono text-xs px-7 py-3.5 tracking-widest uppercase transition-colors" style="background:#F5C842;color:#0A0A0A" onmouseover="this.style.background='#FF6B2B'" onmouseout="this.style.background='#F5C842'">📞 Call Us</a>
+      <a href="https://www.facebook.com" target="_blank" class="border font-mono text-xs px-7 py-3.5 tracking-widest uppercase transition-colors" style="border-color:#1F1F1F;color:rgba(245,240,232,.6)">Facebook</a>
+      <a href="https://maps.app.goo.gl/rM7pfdzWi4yEHLz99" target="_blank" class="border font-mono text-xs px-7 py-3.5 tracking-widest uppercase transition-colors" style="border-color:#1F1F1F;color:rgba(245,240,232,.6)">Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t px-6 md:px-16 py-6 flex flex-col md:flex-row justify-between items-center gap-3" style="border-color:#1F1F1F">
+  <span class="font-mono text-xs" style="color:rgba(245,240,232,.3)">© 2025 Crypto Coffee – Cafe Phuket & Coworking Space</span>
+  <span class="font-mono text-xs" style="color:rgba(245,240,232,.3)">Chalong, Phuket, Thailand 🇹🇭</span>
+</footer>
+
+<!-- RESERVATION MODAL -->
+<div id="reserveModal" class="modal fixed inset-0 z-[200] items-center justify-center p-4" style="background:rgba(10,10,10,.92);backdrop-filter:blur(8px)">
+  <div class="border w-full max-w-lg p-8 relative" style="background:#141414;border-color:#1F1F1F">
+    <button onclick="closeModal()" class="absolute top-4 right-4 text-2xl transition-colors" style="color:rgba(245,240,232,.4)" onmouseover="this.style.color='#F5C842'" onmouseout="this.style.color='rgba(245,240,232,.4)'">×</button>
+    <p class="font-mono text-xs tracking-[.3em] uppercase mb-3" style="color:#FF6B2B">Book Your Spot</p>
+    <h3 class="text-2xl font-extrabold mb-6">Reserve a Desk</h3>
+    <div id="reserveForm" class="space-y-4">
+      <input type="text" placeholder="Your Name" class="w-full px-4 py-3 text-sm"/>
+      <input type="email" placeholder="Email Address" class="w-full px-4 py-3 text-sm"/>
+      <input type="tel" placeholder="Phone Number" class="w-full px-4 py-3 text-sm"/>
+      <input type="date" class="w-full px-4 py-3 text-sm font-mono"/>
+      <select class="w-full px-4 py-3 text-sm">
+        <option value="">Select Space Type</option>
+        <option>Hot Desk (฿300/day)</option>
+        <option>Private Desk (฿500/day)</option>
+        <option>Meeting Room (฿800/session)</option>
+      </select>
+      <textarea placeholder="Any special requests?" rows="3" class="w-full px-4 py-3 text-sm resize-none"></textarea>
+      <button onclick="submitReservation()" class="w-full font-mono text-xs py-4 tracking-widest uppercase transition-colors" style="background:#F5C842;color:#0A0A0A" onmouseover="this.style.background='#FF6B2B'" onmouseout="this.style.background='#F5C842'">Confirm Reservation</button>
+    </div>
+    <div id="reserveSuccess" class="hidden text-center py-8">
+      <div class="text-5xl mb-4">✅</div>
+      <h4 class="text-xl font-bold mb-2">Reservation Sent!</h4>
+      <p class="text-sm" style="color:rgba(245,240,232,.4)">We'll confirm via WhatsApp or email shortly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY MODAL -->
+<div id="galleryModal" class="modal fixed inset-0 z-[200] items-center justify-center p-4" style="background:rgba(10,10,10,.97)">
+  <button onclick="closeGallery()" class="absolute top-6 right-6 text-3xl transition-colors" style="color:rgba(245,240,232,.4)" onmouseover="this.style.color='#F5C842'" onmouseout="this.style.color='rgba(245,240,232,.4)'">×</button>
+  <div class="border w-full max-w-2xl flex items-center justify-center" style="background:#141414;border-color:#1F1F1F;height:400px">
+    <div class="text-center">
+      <div class="text-6xl mb-3" id="gEmoji">☕</div>
+      <div class="text-sm font-mono mb-2" id="gLabel" style="color:rgba(245,240,232,.5)">Interior Space</div>
+      <p class="text-xs font-mono" style="color:rgba(245,240,232,.2)">Replace with real photos from Google Maps (438 available)</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // AOS
+  const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('aos-animate'); }), {threshold:.1});
+  document.querySelectorAll('[data-aos]').forEach(el => obs.observe(el));
+
+  // Modal
+  const modal = document.getElementById('reserveModal');
+  ['reserveBtn','reserveBtn2','reserveBtnMobile'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.onclick = () => modal.classList.add('open');
+  });
+  function closeModal(){ modal.classList.remove('open'); }
+  modal.onclick = e => { if(e.target===modal) closeModal(); };
+  function submitReservation(){
+    document.getElementById('reserveForm').classList.add('hidden');
+    document.getElementById('reserveSuccess').classList.remove('hidden');
+    setTimeout(()=>{ closeModal(); setTimeout(()=>{ document.getElementById('reserveForm').classList.remove('hidden'); document.getElementById('reserveSuccess').classList.add('hidden'); },500); },3000);
+  }
+
+  // Gallery
+  const gItems=[{e:'☕',l:'Interior Space'},{e:'💻',l:'Coworking Area'},{e:'🏢',l:'Meeting Room 2F'},{e:'₿',l:'BTC Space Venue'},{e:'🌿',l:'Garden & Terrace'}];
+  const gModal = document.getElementById('galleryModal');
+  function openGallery(i){ document.getElementById('gEmoji').textContent=gItems[i].e; document.getElementById('gLabel').textContent=gItems[i].l; gModal.classList.add('open'); }
+  function closeGallery(){ gModal.classList.remove('open'); }
+  gModal.onclick = e => { if(e.target===gModal) closeGallery(); };
+
+  // Menu filter
+  function filterMenu(cat, btn){
+    document.querySelectorAll('.menu-card').forEach(c => c.style.display=(cat==='all'||c.classList.contains(cat))?'block':'none');
+    document.querySelectorAll('.menu-tab').forEach(t => { t.style.background='#141414'; t.style.color='rgba(245,240,232,.6)'; t.style.border='1px solid #1F1F1F'; });
+    btn.style.background='#F5C842'; btn.style.color='#0A0A0A'; btn.style.border='none';
+  }
+</script>
+</body>
+</html>
